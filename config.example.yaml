@@ -1,0 +1,74 @@
+# =============================================================================
+# Configuración - Automatización de cita médica (Saludcolsubsidio / Famisanar)
+#
+# 1. Copia este archivo a "config.yaml"   ->   cp config.example.yaml config.yaml
+# 2. Rellena tus datos abajo.
+# 3. NUNCA subas config.yaml a git (ya está en .gitignore).
+# =============================================================================
+
+portal:
+  url: "https://www.saludcolsubsidio.com/"
+  # Tu usuario/documento y contraseña del portal
+  usuario: "TU_USUARIO_O_DOCUMENTO"
+  password: "TU_CONTRASEÑA"
+
+# -----------------------------------------------------------------------------
+# Centros médicos en ORDEN DE PREFERENCIA (el más cercano a ti primero).
+# El programa los revisa en este orden y prioriza el primero con cupo.
+# El nombre no tiene que ser exacto: se busca por coincidencia parcial,
+# sin distinguir mayúsculas ni acentos. Pon una palabra clave del nombre.
+# -----------------------------------------------------------------------------
+centros_preferidos:
+  - "Calle 26"
+  - "Suba"
+  - "Centro Mayor"
+
+# Jornadas a revisar: "am", "pm" o ambas
+jornadas:
+  - "am"
+  - "pm"
+
+# Rango de fechas aceptable (YYYY-MM-DD). Deja vacío ("") para "cualquier día".
+fechas:
+  desde: "2026-06-28"
+  hasta: "2026-07-04"
+
+# Horas aceptables dentro del día (24h, HH:MM). Deja vacío ("") para "cualquier hora".
+horas:
+  desde: "07:00"
+  hasta: "18:00"
+
+# Cada cuántos minutos revisar
+intervalo_minutos: 15
+
+# -----------------------------------------------------------------------------
+# Notificaciones por Telegram (ver README para obtener token y chat_id)
+# -----------------------------------------------------------------------------
+telegram:
+  habilitado: true
+  bot_token: "123456789:ABCdef_TU_TOKEN_AQUI"
+  chat_id: "TU_CHAT_ID"
+
+# ¿Agendar automáticamente la primera cita que cumpla los criterios?
+# Por seguridad, por defecto SOLO notifica (no agenda nada).
+# Cámbialo a true bajo tu propia responsabilidad.
+agendar_automaticamente: false
+
+# Mostrar el navegador (true) o correrlo oculto / headless (false).
+# Útil ponerlo en true la primera vez para ver qué hace.
+mostrar_navegador: false
+
+# Timeout por paso (segundos)
+timeout_segundos: 30
+
+# -----------------------------------------------------------------------------
+# Textos de la interfaz que el programa busca para navegar.
+# Si el portal cambia el texto de un botón/enlace, ajústalo aquí
+# sin tener que tocar el código.
+# -----------------------------------------------------------------------------
+textos:
+  iniciar_sesion: "Iniciar sesión"
+  afiliados_famisanar: "Afiliados a Famisanar"
+  ordenes_pendientes: "Órdenes pendientes"
+  orden_radiologia: "orden médica - radiología"
+  boton_agendar: "Agendar"

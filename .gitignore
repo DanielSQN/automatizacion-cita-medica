@@ -1,0 +1,18 @@
+# Configuración con credenciales reales (NO subir)
+config.yaml
+
+# Entorno virtual
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Estado y artefactos de ejecución
+estado.json
+debug/
+*.log
+
+# Sistema
+.DS_Store
+.idea/
+.vscode/
